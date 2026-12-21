@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../core/seguridad/password_hasher.dart';
 import '../database/app_database.dart';
+import '../models/enums.dart';
 import '../models/modelos.dart';
 
 /// Error de autenticacion con un mensaje apto para mostrar al usuario.
@@ -55,6 +56,59 @@ class AuthRepository {
 
     await _guardarSesion(db, usuario.id);
     return usuario;
+  }
+
+  /// Indica si ya existe al menos una cuenta registrada.
+  Future<bool> hayUsuarios() async {
+    final db = await _baseDatos.database;
+    final filas = await db.rawQuery('SELECT COUNT(*) AS total FROM usuarios');
+    return ((filas.first['total'] as int?) ?? 0) > 0;
+  }
+
+  /// Crea la primera cuenta (administrador) cuando la base esta vacia.
+  Future<Usuario> crearAdministradorInicial({
+    required String nombre,
+    required String correo,
+    required String contrasena,
+  }) async {
+    final nombreLimpio = nombre.trim();
+    final correoLimpio = correo.trim().toLowerCase();
+    if (nombreLimpio.isEmpty) {
+      throw const AuthException('Escribe el nombre del administrador.');
+    }
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(correoLimpio)) {
+      throw const AuthException('Escribe un correo válido.');
+    }
+    if (contrasena.length < 8) {
+      throw const AuthException(
+        'La contraseña debe tener al menos 8 caracteres.',
+      );
+    }
+
+    final db = await _baseDatos.database;
+    if (await hayUsuarios()) {
+      throw const AuthException(
+        'Ya existe una cuenta registrada. Inicia sesión.',
+      );
+    }
+
+    final ahora = DateTime.now().toUtc().toIso8601String();
+    final id = await db.insert('usuarios', <String, Object?>{
+      'nombre': nombreLimpio,
+      'correo': correoLimpio,
+      'contrasena_hash': PasswordHasher.hash(contrasena),
+      'rol': Rol.administrador.valorDb,
+      'activo': 1,
+      'creado_en': ahora,
+      'actualizado_en': ahora,
+    });
+    final filas = await db.query(
+      'usuarios',
+      where: 'id = ?',
+      whereArgs: <Object?>[id],
+      limit: 1,
+    );
+    return Usuario.fromMap(filas.first);
   }
 
   Future<Usuario?> recuperarSesion() async {

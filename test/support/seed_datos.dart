@@ -1,10 +1,10 @@
+import 'package:obras_control/core/seguridad/password_hasher.dart';
+import 'package:obras_control/data/models/enums.dart';
 import 'package:sqflite/sqflite.dart';
 
-import '../../core/seguridad/password_hasher.dart';
-import '../models/enums.dart';
-
-/// Datos de ejemplo que se cargan la primera vez que se crea la base.
+/// Fixture de pruebas: usuarios, obras y herramientas coherentes.
 ///
+/// Solo existe para los tests; la aplicacion arranca con la base vacia.
 /// Contiene usuarios de los tres roles, tres obras, cinco trabajadores,
 /// dieciseis herramientas, tres traslados y sus movimientos de kardex.
 class SeedDatos {

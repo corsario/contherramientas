@@ -5,6 +5,8 @@ import 'package:obras_control/data/repositories/auth_repository.dart';
 import 'package:obras_control/data/repositories/resumen_repository.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/seed_datos.dart';
+
 void main() {
   sqfliteFfiInit();
 
@@ -20,6 +22,7 @@ void main() {
     auth = AuthRepository(base);
     resumen = ResumenRepository(base);
     await base.database;
+    await SeedDatos.insertar(await base.database);
   });
 
   tearDown(() async {

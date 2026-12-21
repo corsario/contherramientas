@@ -5,6 +5,7 @@ import 'core/theme.dart';
 import 'data/database/app_database.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/resumen_repository.dart';
+import 'features/auth/configuracion_inicial_screen.dart';
 import 'features/auth/login_screen.dart';
 import 'features/inicio/inicio_screen.dart';
 import 'state/sesion_controller.dart';
@@ -72,6 +73,9 @@ class _ObrasControlAppState extends State<ObrasControlApp> {
           }
           final usuario = _controlador.usuario;
           if (usuario == null) {
+            if (_controlador.requiereConfiguracionInicial) {
+              return ConfiguracionInicialScreen(controlador: _controlador);
+            }
             return LoginScreen(controlador: _controlador);
           }
           return InicioScreen(

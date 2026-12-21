@@ -2,7 +2,6 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import 'esquema.dart';
-import 'seed_datos.dart';
 
 /// Punto unico de acceso a la base SQLite local.
 class AppDatabase {
@@ -43,7 +42,6 @@ class AppDatabase {
       },
       onCreate: (db, version) async {
         await Esquema.crear(db);
-        await SeedDatos.insertar(db);
       },
       onUpgrade: (db, versionAnterior, versionNueva) async {
         // Version 1: no hay migraciones pendientes.

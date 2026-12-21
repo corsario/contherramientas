@@ -7,7 +7,7 @@ Aplicación Android en Flutter para controlar herramientas de construcción dist
 - Proyecto Flutter (Dart + Material 3) con diseño adaptable a teléfono y tableta.
 - Base de datos relacional local con `sqflite`: tablas `obras`, `herramientas`, `trabajadores`, `movimientos`, `traslados`, `detalle_traslado`, `usuarios` y `configuracion`.
 - Restricciones de integridad en SQLite: llaves foráneas, `CHECK`, índices y disparadores que hacen inmutables los movimientos e impiden borrar obras, herramientas o trabajadores con registros.
-- Datos de ejemplo cargados automáticamente la primera vez que se abre la aplicación.
+- Base de datos vacía al instalar; en el primer arranque se crea la cuenta de administrador inicial.
 - Inicio de sesión con correo y contraseña. Las contraseñas se guardan con PBKDF2-HMAC-SHA256 y sal aleatoria; nunca en texto plano.
 - Roles `administrador`, `almacenista` y `consulta`, con permisos centralizados en `lib/domain/permisos.dart`.
 - Módulo **Obras**: alta, edición, desactivación/reactivación, filtros, buscador e inventario de herramientas por obra.
@@ -22,23 +22,11 @@ Aplicación Android en Flutter para controlar herramientas de construcción dist
 - Pruebas automatizadas de esquema, datos de ejemplo, login, sesión, roles, inmutabilidad, restricciones y repositorios de Fase 2.
 - Flujo de GitHub Actions que analiza, prueba y compila el APK de release.
 
-## Usuarios de ejemplo
+## Primer arranque
 
-| Rol | Correo | Contraseña | Permisos |
-|---|---|---|---|
-| Administrador | `admin@obrascontrol.app` | `Admin123!` | Control total |
-| Almacenista | `almacen@obrascontrol.app` | `Almacen123!` | Ingresos, salidas, devoluciones y traslados |
-| Consulta | `consulta@obrascontrol.app` | `Consulta123!` | Solo lectura y exportación de reportes |
+La aplicación no incluye datos de ejemplo. Al abrir por primera vez, la base está vacía y se muestra la pantalla **Configuración inicial** para crear la cuenta de administrador. Después se registran las obras, trabajadores y herramientas reales.
 
-En la pantalla de login, los botones de **Accesos de ejemplo** completan el correo y la contraseña e inician sesión directamente.
-
-## Datos de ejemplo
-
-- **3 obras:** Residencial Los Álamos (activa), Puente Río Verde (activa) y Centro Comercial Mirador (finalizada).
-- **5 trabajadores** activos, asignados a las obras.
-- **16 herramientas:** individuales y por cantidad (lote de 3 cintas, 50 pares de guantes, 20 conos), en todos los estados: disponible, asignada, en traslado, en mantenimiento, dañada, perdida y dada de baja.
-- **3 traslados:** uno en tránsito, uno recibido y uno en estado solicitud.
-- **30 movimientos** de kardex que respaldan el estado y la ubicación actual de cada herramienta.
+Las pruebas automatizadas usan datos de ejemplo en memoria (`test/support/seed_datos.dart`); esos datos no se incluyen en la aplicación.
 
 ## Dependencias añadidas en Fase 2 y 3
 
@@ -98,7 +86,7 @@ En la pantalla de login, los botones de **Accesos de ejemplo** completan el corr
 │   │   ├── database/
 │   │   │   ├── app_database.dart         # Apertura de SQLite
 │   │   │   ├── esquema.dart              # Tablas, índices, CHECK y triggers
-│   │   │   └── seed_datos.dart           # Datos de ejemplo
+│   │   │   └── (sin datos de ejemplo en la app)
 │   │   ├── models/
 │   │   │   ├── enums.dart                # Roles, estados, categorías, tipos
 │   │   │   ├── entradas.dart             # Datos de formularios

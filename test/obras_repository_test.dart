@@ -8,6 +8,8 @@ import 'package:obras_control/data/repositories/datos_exception.dart';
 import 'package:obras_control/data/repositories/obras_repository.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'support/seed_datos.dart';
+
 void main() {
   sqfliteFfiInit();
 
@@ -24,6 +26,7 @@ void main() {
     );
     obras = ObrasRepository(base);
     auth = AuthRepository(base);
+    await SeedDatos.insertar(await base.database);
     admin = await auth.iniciarSesion(
       correo: 'admin@obrascontrol.app',
       contrasena: 'Admin123!',

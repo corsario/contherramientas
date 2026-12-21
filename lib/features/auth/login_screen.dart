@@ -13,46 +13,6 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _AccesoDemo {
-  const _AccesoDemo({
-    required this.rol,
-    required this.correo,
-    required this.contrasena,
-    required this.icono,
-    required this.color,
-  });
-
-  final String rol;
-  final String correo;
-  final String contrasena;
-  final IconData icono;
-  final Color color;
-}
-
-const List<_AccesoDemo> _accesosDemo = <_AccesoDemo>[
-  _AccesoDemo(
-    rol: 'Administrador',
-    correo: 'admin@obrascontrol.app',
-    contrasena: 'Admin123!',
-    icono: Icons.admin_panel_settings_outlined,
-    color: AppColors.orange,
-  ),
-  _AccesoDemo(
-    rol: 'Almacenista',
-    correo: 'almacen@obrascontrol.app',
-    contrasena: 'Almacen123!',
-    icono: Icons.warehouse_outlined,
-    color: Color(0xFF4FA3D1),
-  ),
-  _AccesoDemo(
-    rol: 'Consulta',
-    correo: 'consulta@obrascontrol.app',
-    contrasena: 'Consulta123!',
-    icono: Icons.visibility_outlined,
-    color: Color(0xFF7FBF9A),
-  ),
-];
-
 class _LoginScreenState extends State<LoginScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _correo = TextEditingController();
@@ -87,14 +47,6 @@ class _LoginScreenState extends State<LoginScreen> {
       _correo.text.trim(),
       _contrasena.text,
     );
-  }
-
-  void _usarAcceso(_AccesoDemo acceso) {
-    if (widget.controlador.procesando) return;
-    _correo.text = acceso.correo;
-    _contrasena.text = acceso.contrasena;
-    widget.controlador.limpiarError();
-    _enviar();
   }
 
   @override
@@ -238,8 +190,8 @@ class _LoginScreenState extends State<LoginScreen> {
         SizedBox(height: 18),
         _Beneficio(
           icono: Icons.fact_check_outlined,
-          titulo: 'Datos de ejemplo listos',
-          detalle: 'Obras, herramientas, trabajadores y movimientos.',
+          titulo: 'Inventario completo',
+          detalle: 'Obras, herramientas, trabajadores y movimientos reales.',
         ),
       ],
     );
@@ -403,36 +355,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
             ),
-            const SizedBox(height: 24),
-            const Row(
-              children: <Widget>[
-                Expanded(child: Divider(color: AppColors.border)),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(
-                    'ACCESOS DE EJEMPLO',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.muted,
-                      letterSpacing: 0.8,
-                    ),
-                  ),
-                ),
-                Expanded(child: Divider(color: AppColors.border)),
-              ],
-            ),
-            const SizedBox(height: 14),
-            for (final acceso in _accesosDemo)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: _BotonAcceso(
-                  acceso: acceso,
-                  habilitado: !procesando,
-                  onTap: () => _usarAcceso(acceso),
-                ),
-              ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 20),
             const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
@@ -527,79 +450,6 @@ class _Beneficio extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _BotonAcceso extends StatelessWidget {
-  const _BotonAcceso({
-    required this.acceso,
-    required this.habilitado,
-    required this.onTap,
-  });
-
-  final _AccesoDemo acceso;
-  final bool habilitado;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: const Color(0xFFF7F4EF),
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: habilitado ? onTap : null,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: acceso.color.withAlpha(38),
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: Icon(acceso.icono, color: AppColors.navy, size: 20),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      acceso.rol,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
-                        color: AppColors.ink,
-                      ),
-                    ),
-                    Text(
-                      acceso.correo,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(
-                Icons.arrow_forward_rounded,
-                size: 18,
-                color: AppColors.muted,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

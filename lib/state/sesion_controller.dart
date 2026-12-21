@@ -21,6 +21,7 @@ class SesionController extends ChangeNotifier {
   bool _procesando = false;
   String? _error;
   Map<String, int> _resumenBase = const <String, int>{};
+  bool _requiereConfiguracionInicial = false;
 
   Usuario? get usuario => _usuario;
   bool get cargando => _cargando;
@@ -28,6 +29,9 @@ class SesionController extends ChangeNotifier {
   String? get error => _error;
   Map<String, int> get resumenBase => _resumenBase;
   bool get autenticado => _usuario != null;
+
+  /// No hay cuentas registradas: hay que crear el primer administrador.
+  bool get requiereConfiguracionInicial => _requiereConfiguracionInicial;
 
   bool puede(Permiso permiso) => _usuario?.rol.puede(permiso) ?? false;
 
@@ -39,7 +43,10 @@ class SesionController extends ChangeNotifier {
       final usuario = await _auth.recuperarSesion();
       _usuario = usuario;
       if (usuario != null) {
+        _requiereConfiguracionInicial = false;
         await _cargarResumen();
+      } else {
+        _requiereConfiguracionInicial = !await _auth.hayUsuarios();
       }
     } catch (_) {
       _usuario = null;
@@ -66,6 +73,41 @@ class SesionController extends ChangeNotifier {
       return false;
     } catch (_) {
       _error = 'No se pudo iniciar sesión. Revisa los datos e intenta de nuevo.';
+      return false;
+    } finally {
+      _procesando = false;
+      notifyListeners();
+    }
+  }
+
+  /// Crea el primer administrador y deja la sesion iniciada.
+  Future<bool> crearAdministradorInicial({
+    required String nombre,
+    required String correo,
+    required String contrasena,
+  }) async {
+    if (_procesando) return false;
+    _procesando = true;
+    _error = null;
+    notifyListeners();
+    try {
+      final creado = await _auth.crearAdministradorInicial(
+        nombre: nombre,
+        correo: correo,
+        contrasena: contrasena,
+      );
+      _requiereConfiguracionInicial = false;
+      _usuario = await _auth.iniciarSesion(
+        correo: creado.correo,
+        contrasena: contrasena,
+      );
+      await _cargarResumen();
+      return true;
+    } on AuthException catch (e) {
+      _error = e.mensaje;
+      return false;
+    } catch (_) {
+      _error = 'No se pudo crear la cuenta. Intenta de nuevo.';
       return false;
     } finally {
       _procesando = false;

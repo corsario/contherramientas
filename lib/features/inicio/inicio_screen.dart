@@ -214,7 +214,7 @@ class InicioScreen extends StatelessWidget {
                       const SizedBox(height: 22),
                       const _TituloSeccion(
                         titulo: 'Base local',
-                        subtitulo: 'Registros de ejemplo cargados en SQLite',
+                        subtitulo: 'Registros guardados en SQLite',
                       ),
                       const SizedBox(height: 10),
                       _ResumenTablas(
@@ -679,7 +679,7 @@ class _TarjetaFase1 extends StatelessWidget {
     'Base SQLite local con las 7 tablas y reglas de integridad.',
     'Inicio de sesión con correo y contraseña (PBKDF2 + sal).',
     'Roles administrador, almacenista y consulta con permisos definidos.',
-    'Datos de ejemplo: 3 obras, 16 herramientas, 5 trabajadores y 3 traslados.',
+    'Base lista para registrar tus obras, herramientas y trabajadores.',
   ];
 
   @override
