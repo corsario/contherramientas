@@ -180,7 +180,13 @@ void main() {
       activa: true,
     ))
         .first;
-    final trabajador = (await trabajadores.listar(activo: true)).first.trabajador;
+    final trabajador = (await trabajadores.listar(activo: true))
+        .firstWhere(
+          (vista) =>
+              vista.trabajador.obraAsignadaId == null ||
+              vista.trabajador.obraAsignadaId == obra.id,
+        )
+        .trabajador;
 
     await expectLater(
       almacen.salida(
