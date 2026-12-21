@@ -115,11 +115,12 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
 
   Future<void> _importar() async {
     if (_procesando) return;
-    final resultado = await FilePicker.platform.pickFiles(
+    final archivo = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: <String>['json'],
     );
-    if (resultado == null || resultado.files.single.path == null) return;
+    final ruta = archivo?.path;
+    if (ruta == null) return;
     final confirmado = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -146,7 +147,7 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
     });
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await _respaldo.importar(resultado.files.single.path!);
+      await _respaldo.importar(ruta);
       if (!mounted) return;
       setState(() => _mensaje = 'Respaldo restaurado.');
       messenger.showSnackBar(
