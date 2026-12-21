@@ -23,7 +23,7 @@ class AuthRepository {
   static const String claveSesion = 'sesion_usuario_id';
   static const String claveDiasAlerta = 'dias_alerta_devolucion';
 
-  Future<Usuario?> iniciarSesion({
+  Future<Usuario> iniciarSesion({
     required String correo,
     required String contrasena,
   }) async {

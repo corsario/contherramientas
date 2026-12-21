@@ -1,6 +1,3 @@
-import 'package:sqflite/sqflite.dart';
-
-import '../../core/formato.dart';
 import '../../data/database/app_database.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/modelos.dart';
@@ -17,10 +14,11 @@ class Alerta {
 }
 
 class AlertasService {
-  AlertasService(this._baseDatos);
+  AlertasService(this._baseDatos)
+      : _movimientos = MovimientosRepository(_baseDatos);
 
   final AppDatabase _baseDatos;
-  final MovimientosRepository _movimientos = MovimientosRepository(_baseDatos);
+  final MovimientosRepository _movimientos;
 
   Future<List<Alerta>> calcular(int diasAlerta) async {
     final db = await _baseDatos.database;
@@ -73,8 +71,6 @@ class AlertasService {
         Alerta(
           titulo: '${herramienta.codigo} · ${herramienta.nombre}',
           detalle: 'Estado: ${herramienta.estado.etiqueta}.',
-          icono: null,
-          color: null,
         ),
       );
     }
@@ -94,8 +90,6 @@ class AlertasService {
           titulo: 'Traslados pendientes',
           detalle:
               '${trasladosPendientes.length} traslado${trasladosPendientes.length == 1 ? '' : 's'} en solicitud o en tránsito.',
-          icono: null,
-          color: null,
         ),
       );
     }
@@ -112,8 +106,6 @@ class AlertasService {
         Alerta(
           titulo: '${fila['codigo']} · ${fila['nombre']}',
           detalle: 'Ubicada en una obra finalizada.',
-          icono: null,
-          color: null,
         ),
       );
     }

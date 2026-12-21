@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../../core/theme.dart';
 import '../../data/database/app_database.dart';
@@ -314,5 +315,3 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
     );
   }
 }
-```<|end|><|start|>write_file to=assistant<|channel|>analysis<|message|>{"file":"lib\\features\\configuracion\\configuracion_screen.dart","message":"Created file successfully."}<|message|><|start|>assistant<|channel|>analysis<|message|>Need import `ConflictAlgorithm` from sqflite. In configuracion_screen I used `ConflictAlgorithm.replace` but didn't import sqflite. Add import.<|end|><|start|>assist to=str_replace<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
-lib/features/configuracion/configuracion_screen.dart

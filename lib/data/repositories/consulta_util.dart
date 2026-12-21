@@ -1,4 +1,5 @@
 /// Utilidades para armar consultas SQL con parametros seguros.
+library;
 
 /// Escapa los comodines de LIKE para que el texto del usuario sea literal.
 String escaparLike(String valor) => valor

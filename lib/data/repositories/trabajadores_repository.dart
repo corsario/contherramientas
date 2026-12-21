@@ -3,6 +3,7 @@ import 'package:sqflite/sqflite.dart';
 import '../../domain/permisos.dart';
 import '../database/app_database.dart';
 import '../models/entradas.dart';
+import '../models/modelos.dart';
 import '../models/vistas.dart';
 import 'consulta_util.dart';
 import 'datos_exception.dart';
